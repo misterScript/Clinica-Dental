@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 168" role="img" aria-labelledby="t d">
+<title id="t">BOXDENT Clínica Dental</title><desc id="d">Adaptación vectorial del logo compartido para esta propuesta.</desc>
+<defs><linearGradient id="tooth" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#cfeff0"/><stop offset="1" stop-color="#70bdc5"/></linearGradient><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<path d="M132 18c-5 5-7 15-5 24 2 8 5 11 7 22l4 25c1 6 6 7 8 1l7-23c1-4 4-4 5 0l7 23c2 6 7 5 8-1l4-25c2-11 5-14 7-22 2-9 0-19-5-24-6-6-13-5-20-2-4 2-7 2-11 0-7-3-14-4-20 2Z" fill="#a8eff2" opacity=".7" filter="url(#g)"/>
+<path d="M132 18c-5 5-7 15-5 24 2 8 5 11 7 22l4 25c1 6 6 7 8 1l7-23c1-4 4-4 5 0l7 23c2 6 7 5 8-1l4-25c2-11 5-14 7-22 2-9 0-19-5-24-6-6-13-5-20-2-4 2-7 2-11 0-7-3-14-4-20 2Z" fill="url(#tooth)" stroke="#a8eff2" stroke-width="2"/>
+<path d="M135 27c4-7 12-7 18-4m23 4c-4-7-12-7-18-4" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+<text x="155" y="126" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="700" letter-spacing="-3" fill="#071a24" stroke="#a4e4e3" stroke-width="2.3" paint-order="stroke fill">BOXDENT</text>
+<path d="M40 147h64m102 0h64" stroke="#9fdadd" stroke-width="1" opacity=".65"/>
+<text x="155" y="151" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="2.6" fill="#cbe6e5">CLÍNICA DENTAL</text>
+</svg>

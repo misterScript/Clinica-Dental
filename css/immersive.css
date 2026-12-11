@@ -1,0 +1,101 @@
+:root{--teal:#9fe7ea;--teal-deep:#287b87;--coral:#df9a94}
+.brand-logo{width:155px;height:72px;display:flex;align-items:center;justify-content:center;flex:none}
+.brand-logo img{width:151px;height:auto;max-width:none}
+.site-header{height:94px}
+.site-header .header-cta{min-width:144px}
+.hero{background:radial-gradient(ellipse at 77% 52%,#1e5364 0,#0c2f3c 26%,#071a24 64%);min-height:780px}
+.hero::after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(115deg,transparent 41%,rgba(160,238,237,.055) 52%,transparent 61%);mix-blend-mode:screen}
+.hero-art,.journey-visual{isolation:isolate}
+.hero-art{min-height:0}
+.hero-art::before,.journey-visual::after{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(96,206,212,.17),rgba(96,206,212,.04) 43%,transparent 69%);filter:blur(26px);pointer-events:none}
+.tooth-fallback{transition:opacity .4s}
+.hero-art .art-callout,.hero-art .art-caption{z-index:4;pointer-events:none}
+.art-halo,.art-grid{z-index:0}
+.hero-art .tooth-fallback{position:absolute;inset:0;height:100%;width:100%;max-width:none;object-fit:cover;object-position:center;mask-image:radial-gradient(ellipse at center,#000 44%,transparent 78%);animation:none}
+.journey-visual .tooth-fallback{z-index:1}
+.journey-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:3;opacity:0;transition:opacity .35s;background:#071a24}
+.journey-visual.video-ready .journey-video{opacity:1}
+.journey-visual.video-ready .journey-tooth{opacity:0}
+.journey-visual .visual-ring,.journey-visual .visual-scan,.journey-visual .visual-core{z-index:0}
+.journey-visual .visual-number,.journey-visual .visual-label,.journey-visual .visual-crosshair{z-index:5;pointer-events:none}
+.anatomy-note{position:absolute;z-index:5;left:8%;bottom:7%;width:220px;color:#eafcfa;pointer-events:none;padding:15px 17px;border-left:2px solid rgba(159,231,234,.8);background:rgba(4,29,39,.72);backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.anatomy-note span{display:block;color:var(--teal);font-size:.53rem;font-weight:700;letter-spacing:.15em}
+.anatomy-note span b{font-weight:700}
+.anatomy-note strong{display:block;font-family:Manrope,Arial,sans-serif;font-size:1.48rem;line-height:1.1;letter-spacing:-.045em;margin:.5rem 0}
+.anatomy-note p{font-size:.7rem;line-height:1.45;color:#bedbdc;margin:0}
+.journey-visual .visual-label{bottom:8%;right:8%}
+.reserve-contact{margin-top:1.3rem}
+.contact-aside .contact-channel{border-top:1px solid var(--line)}
+.contact-aside .contact-channel a{font-size:clamp(1.35rem,2.2vw,2rem)}
+.contact-aside .pending-info a:hover{color:var(--teal)}
+.floating-whatsapp{position:fixed;z-index:30;right:24px;bottom:22px;display:flex;align-items:center;gap:.6rem;padding:.72rem 1rem;border:1px solid rgba(255,255,255,.18);background:#1c826f;color:#fff;font-size:.7rem;font-weight:700;box-shadow:0 10px 35px rgba(0,0,0,.23);transition:transform .2s,background .2s}
+.floating-whatsapp:hover{transform:translateY(-4px);background:#21967e}
+.floating-whatsapp svg{width:22px;height:22px}
+.site-footer .brand-logo{justify-content:flex-start}
+.site-footer .brand-logo img{width:155px}
+.site-footer{padding-bottom:2.6rem}
+@media(max-width:1100px){.site-header{gap:1rem}.primary-nav{gap:1rem}.brand-logo{width:132px}.brand-logo img{width:130px}.site-header .header-cta{min-width:124px}.anatomy-note{width:160px}}
+@media(max-width:760px){.site-header{height:72px}.brand-logo{width:112px;height:62px}.brand-logo img{width:112px}.site-header .header-cta{min-width:auto}.hero{padding-top:112px}.hero-art .art-caption{display:block;bottom:0;right:2%;font-size:.48rem}.journey-visual .visual-number{z-index:5}.anatomy-note{left:6%;bottom:6%;width:155px;padding:9px 11px}.anatomy-note strong{font-size:1.05rem}.anatomy-note p{font-size:.59rem}.journey-visual .visual-label{right:6%;bottom:8%}.contact-aside{display:block}.floating-whatsapp{right:14px;bottom:14px;padding:.72rem}.floating-whatsapp span{display:none}.floating-whatsapp svg{width:24px;height:24px}.site-footer .brand-logo img{width:145px}}
+@media(prefers-reduced-motion:reduce){.journey-video,.floating-whatsapp{transition:none}}
+
+/* The same tooth travels from the hero into the anatomy journey. */
+.shared-tooth{position:fixed;z-index:12;pointer-events:none;overflow:hidden;visibility:visible}
+.shared-tooth[hidden]{display:none}
+.shared-tooth-stage{position:absolute;left:50%;top:50%;height:68%;max-width:65%;aspect-ratio:480/720;transform:translate(-50%,-50%);overflow:hidden;background:#0d2d37 url('../assets/images/molar-video-frame-es.webp') center/266.67% 100% no-repeat;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 98%,transparent 100%);mask-composite:intersect;opacity:0;transition:opacity .45s}
+.shared-tooth.handoff .shared-tooth-stage{opacity:1}
+.hero-cutout{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;transform:translate(-50%,-50%) scale(var(--cutout-scale,1.35));opacity:1;transition:opacity .45s;filter:drop-shadow(0 25px 38px rgba(0,0,0,.16))}
+.shared-tooth.handoff .hero-cutout{opacity:0}
+.shared-tooth-stage video{position:absolute;top:0;left:50%;height:100%;width:266.67%;max-width:none;transform:translateX(-50%);opacity:0;object-fit:fill}
+.shared-tooth.video-ready .shared-tooth-stage video{opacity:1}
+.shared-tooth:not(.in-journey) .shared-tooth-stage{mask-image:radial-gradient(ellipse at center,#000 57%,transparent 79%)}
+.shared-tooth.in-journey .shared-tooth-stage{width:112%;height:auto;max-width:none;aspect-ratio:16/9;background-size:100% 100%;mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 94%,transparent 100%)}
+.shared-tooth.in-journey .shared-tooth-stage video{left:0;width:100%;height:100%;transform:none}
+.shared-tooth .visual-number,.shared-tooth .visual-label,.shared-tooth .anatomy-note{opacity:0;transition:opacity .25s}
+.shared-tooth.in-journey .visual-number,.shared-tooth.in-journey .visual-label,.shared-tooth.in-journey .anatomy-note{opacity:1}
+.shared-tooth .visual-number{top:9%;left:8%}
+.shared-tooth .visual-label{right:7%;bottom:7%}
+.shared-tooth .anatomy-note{left:6%;bottom:7%;width:190px}
+.anatomy-map{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.shared-tooth.show-map .anatomy-map{opacity:1}
+.shared-tooth.show-map .map-enamel{top:31%}
+.shared-tooth.show-map .map-dentin{top:42%}
+.shared-tooth.show-map .map-pulp{top:53%}
+.shared-tooth.show-map .map-cement,.shared-tooth.show-map .map-roots{display:none}
+.shared-tooth.show-map .map-enamel::after,.shared-tooth.show-map .map-dentin::after,.shared-tooth.show-map .map-pulp::after{width:62px}
+.map-label{position:absolute;color:#e4f6f4;font-size:clamp(.68rem,.9vw,.88rem);font-weight:700;line-height:1.2;text-shadow:0 2px 10px #061e28;max-width:24%;min-width:66px}
+.map-label::after{content:"";position:absolute;top:50%;width:22px;border-top:1px solid rgba(189,236,233,.65)}
+.map-enamel,.map-dentin,.map-pulp{left:3%}
+.map-enamel::after,.map-dentin::after,.map-pulp::after{left:100%;margin-left:5px}
+.map-cement,.map-roots{right:3%;text-align:right}
+.map-cement::after,.map-roots::after{right:100%;margin-right:5px}
+.map-enamel{top:17%}.map-dentin{top:31%}.map-pulp{top:46%}.map-cement{top:59%}.map-roots{top:76%}
+.shared-tooth.show-map .anatomy-note{opacity:0}
+
+.treatment-gallery{gap:.7rem}
+.treatment-gallery .service-card{padding:0;overflow:hidden;min-height:0}
+.treatment-gallery .service-card img{width:100%;height:150px;object-fit:cover;object-position:center 55%;flex:none}
+.treatment-gallery .service-card>div{padding:1rem;display:flex;flex-direction:column;flex:1}
+.treatment-gallery .service-card h3{font-size:1.25rem;margin:.9rem 0 .4rem}
+.treatment-gallery .service-card p{min-height:3.2em}
+.treatment-gallery .service-card a{gap:.4rem}
+.clinic-feature{position:relative;margin:2.4rem 0 0;max-width:570px;overflow:hidden}
+.clinic-feature img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.clinic-feature figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(4,26,34,.78));color:#e5f7f4;padding:2.6rem 1rem .9rem;font-size:.57rem;font-weight:700;letter-spacing:.14em}
+
+.contact-compact{position:relative;background:#071a24;padding:3.5rem 5.2%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;border-top:1px solid var(--line)}
+.contact-compact h2{font-size:clamp(2.2rem,4vw,4.2rem);margin:.65rem 0}
+.contact-compact h2 em{color:var(--teal)}
+.contact-compact>div>p:last-child{font-size:.83rem;color:#a8bbbd;margin:0}
+.contact-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.contact-actions .button{white-space:nowrap;gap:1.3rem}
+.contact-compact .contact-grid{grid-column:1/-1;width:100%;padding-top:2rem}
+.contact-compact .contact-form label{display:block}
+.contact-compact .contact-form input,.contact-compact .contact-form select,.contact-compact .contact-form textarea{display:block;margin-top:.5rem}
+.contact-compact .contact-aside{min-width:0}
+.contact-compact .contact-channel a{font-size:clamp(1.2rem,2vw,1.8rem)}
+.floating-actions{position:fixed;z-index:30;right:24px;bottom:22px;display:flex;gap:.55rem;align-items:center}
+.floating-actions .floating-whatsapp{position:static;right:auto;bottom:auto}
+.floating-reserve{display:flex;align-items:center;gap:1.2rem;padding:.8rem 1rem;background:var(--teal);color:var(--navy);font-size:.7rem;font-weight:800;box-shadow:0 10px 35px rgba(0,0,0,.23);min-height:48px}
+.floating-reserve:hover{background:#d5f2ed}
+@media(max-width:760px){.shared-tooth.in-journey .shared-tooth-stage{width:auto;height:72%;max-width:65%;aspect-ratio:480/720;background-size:266.67% 100%;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 98%,transparent 100%);mask-composite:intersect}.shared-tooth.in-journey .shared-tooth-stage video{left:50%;width:266.67%;height:100%;transform:translateX(-50%)}.shared-tooth.show-map .map-enamel{top:17%}.shared-tooth.show-map .map-dentin{top:31%}.shared-tooth.show-map .map-pulp{top:46%}.shared-tooth.show-map .map-cement,.shared-tooth.show-map .map-roots{display:block}.shared-tooth.show-map .map-enamel::after,.shared-tooth.show-map .map-dentin::after,.shared-tooth.show-map .map-pulp::after{width:8px}.shared-tooth .visual-number{font-size:2.25rem;left:4%;top:5%}.shared-tooth .visual-label{font-size:.48rem;bottom:4%}.map-label{font-size:.64rem;max-width:24%;min-width:0}.map-label::after{width:8px}.shared-tooth .anatomy-note{left:4%;bottom:4%;width:130px;padding:7px 9px}.shared-tooth .anatomy-note strong{font-size:.95rem}.shared-tooth .anatomy-note p{font-size:.54rem}.contact-compact{padding:2.7rem 6%;display:block}.contact-actions{margin-top:1.5rem}.floating-actions{right:14px;bottom:14px}.floating-reserve{font-size:.62rem;padding:.7rem .75rem;min-height:45px}.floating-actions .floating-whatsapp{padding:.65rem}.treatment-gallery{grid-template-columns:1fr 1fr}.treatment-gallery .service-card:last-child{grid-column:1/-1}}
+@media(max-width:520px){.treatment-gallery{grid-template-columns:1fr}.treatment-gallery .service-card:last-child{grid-column:auto}.treatment-gallery .service-card img{height:190px}.contact-actions .button{width:100%}}
